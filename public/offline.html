@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070C" />
+    <title>Offline — VijayChakra Universal Tools</title>
+    <style>
+      :root { color-scheme: dark light; }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: #05070C;
+        color: #F1F5F9;
+        font: 16px/1.55 system-ui, -apple-system, sans-serif;
+      }
+      @media (prefers-color-scheme: light) {
+        body { background: #F5F7FB; color: #0F172A; }
+        .card { background: #FFFFFF !important; border-color: #CBD5E1 !important; }
+        .muted { color: #475569 !important; }
+      }
+      .card {
+        max-width: 480px;
+        width: 100%;
+        padding: 28px;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.12);
+        background: #0B101A;
+      }
+      h1 { margin: 0 0 8px; font-size: 1.5rem; letter-spacing: -0.02em; }
+      .muted { color: #94A3B8; font-size: 0.95rem; margin: 0 0 18px; }
+      ul { padding-left: 18px; margin: 12px 0 20px; font-size: 0.9rem; color: inherit; }
+      li { margin-bottom: 6px; }
+      a, button {
+        display: inline-block;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background: #38BDF8;
+        color: #05070C;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border: none;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>You’re offline</h1>
+      <p class="muted">
+        VijayChakra can’t reach the server right now. Server-backed features (AI tools, sign-in, cloud sync, billing) need an internet connection.
+      </p>
+      <p style="font-size:0.9rem;margin:0;font-weight:600;">Tools that work offline once cached:</p>
+      <ul class="muted">
+        <li>JSON Formatter &amp; Validator</li>
+        <li>Base64 &amp; URL Encoder, UUID Generator, Text Diff</li>
+        <li>Word Counter, Case Converter, Markdown Editor</li>
+        <li>Password Strength Checker, QR Code Generator, Image Compressor</li>
+        <li>Pomodoro Timer, Calculator, GST, EMI &amp; Unit Converter</li>
+      </ul>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </main>
+  </body>
+</html>

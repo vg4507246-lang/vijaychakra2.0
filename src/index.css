@@ -1,0 +1,291 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   VijayChakra Design Tokens — Single Source of Truth
+   Dark-first (deep navy / near-black + electric blue & restrained violet)
+   Full WCAG AA light theme override on :root (non-.dark)
+   ========================================================================== */
+:root {
+  /* Colors — Light theme */
+  --vc-bg: #F5F7FB;
+  --vc-bg-elevated: #FFFFFF;
+  --vc-bg-subtle: #EAEFF7;
+  --vc-border: #D4DCE8;
+  --vc-border-strong: #B4C0D2;
+  --vc-text: #0B1220;
+  --vc-text-muted: #465369;
+  --vc-text-subtle: #5B677C;
+  --vc-accent: #0284C7;
+  --vc-accent-hover: #0369A1;
+  --vc-accent-contrast: #FFFFFF;
+  --vc-violet: #6D28D9;
+  --vc-success: #047857;
+  --vc-warning: #B45309;
+  --vc-danger: #BE123C;
+
+  /* 4/8px Spacing Scale */
+  --vc-space-1: 0.25rem;
+  --vc-space-2: 0.5rem;
+  --vc-space-3: 0.75rem;
+  --vc-space-4: 1rem;
+  --vc-space-6: 1.5rem;
+  --vc-space-8: 2rem;
+  --vc-space-12: 3rem;
+  --vc-space-section: clamp(2.75rem, 6vw, 5.25rem);
+
+  /* Fluid Type Scale */
+  --vc-text-xs: 0.75rem;
+  --vc-text-sm: 0.875rem;
+  --vc-text-base: clamp(1rem, 0.98rem + 0.12vw, 1.03125rem);
+  --vc-text-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --vc-text-xl: clamp(1.25rem, 1.12rem + 0.65vw, 1.625rem);
+  --vc-text-2xl: clamp(1.5rem, 1.25rem + 1.25vw, 2.25rem);
+  --vc-text-hero: clamp(2.15rem, 1.55rem + 2.8vw, 3.6rem);
+
+  /* Radii */
+  --vc-radius-sm: 0.5rem;
+  --vc-radius-md: 0.75rem;
+  --vc-radius-lg: 1rem;
+  --vc-radius-xl: 1.25rem;
+
+  /* Shadows */
+  --vc-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --vc-shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.14);
+  --vc-shadow-lg: 0 24px 60px -20px rgba(15, 23, 42, 0.24);
+
+  /* Z-index layers */
+  --vc-z-base: 1;
+  --vc-z-sticky: 30;
+  --vc-z-header: 40;
+  --vc-z-bottom-nav: 45;
+  --vc-z-drawer: 50;
+  --vc-z-modal: 60;
+  --vc-z-toast: 70;
+
+  /* Motion durations */
+  --vc-dur-fast: 150ms;
+  --vc-dur-base: 200ms;
+  --vc-dur-slow: 250ms;
+  --vc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  color-scheme: light;
+}
+
+html.dark {
+  --vc-bg: #05070C;
+  --vc-bg-elevated: #0B101A;
+  --vc-bg-subtle: #111827;
+  --vc-border: rgba(255, 255, 255, 0.1);
+  --vc-border-strong: rgba(255, 255, 255, 0.18);
+  --vc-text: #F1F5F9;
+  --vc-text-muted: #A3B1C6;
+  --vc-text-subtle: #94A3B8;
+  --vc-accent: #7DD3FC;
+  --vc-accent-hover: #BAE6FD;
+  --vc-accent-contrast: #05070C;
+  --vc-violet: #A78BFA;
+  --vc-success: #34D399;
+  --vc-warning: #FBBF24;
+  --vc-danger: #FB7185;
+  --vc-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --vc-shadow-md: 0 12px 34px -12px rgba(0, 0, 0, 0.65);
+  --vc-shadow-lg: 0 28px 70px -20px rgba(0, 0, 0, 0.85);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    scroll-behavior: smooth;
+    background-color: var(--vc-bg);
+    color: var(--vc-text);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-size: var(--vc-text-base);
+    line-height: 1.5;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Prevent iOS Safari zoom on input focus while keeping desktop crisp */
+  input, select, textarea {
+    font-size: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    input:not([data-keep-lg]), select:not([data-keep-lg]), textarea:not([data-keep-lg]) {
+      font-size: 0.875rem;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--vc-accent);
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Skip to content accessibility link */
+.skip-to-content {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: var(--vc-radius-sm);
+  background: var(--vc-accent);
+  color: var(--vc-accent-contrast);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform var(--vc-dur-fast) var(--vc-ease);
+}
+
+.skip-to-content:focus {
+  transform: translateY(0);
+}
+
+/* Safe-area inset helpers for notched phones */
+.safe-pb {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Hide scrollbars cleanly on horizontal chip rails while keeping touch scroll */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom restrained scrollbars for split editors */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.48);
+}
+
+/* Skeleton shimmer respecting reduced motion */
+@keyframes vcPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+.vc-skeleton {
+  animation: vcPulse 1.4s ease-in-out infinite;
+}
+
+/* Reduced motion honors system preference globally */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Prismatic dark-glass & chrome optical stage motion (compositor-only) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes prismDriftA {
+    0% { opacity: 1; transform: scale(1.01) translate3d(0%, 0%, 0) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.055) translate3d(-1%, 0.8%, 0) rotate(-0.6deg); }
+    100% { opacity: 1; transform: scale(1.01) translate3d(0%, 0%, 0) rotate(0deg); }
+  }
+
+  @keyframes prismDriftB {
+    0% { opacity: 0; transform: scale(1.06) translate3d(1%, -1%, 0) rotate(0.6deg); }
+    35% { opacity: 0; transform: scale(1.04) translate3d(0.6%, -0.6%, 0) rotate(0.4deg); }
+    50% { opacity: 1; transform: scale(1.01) translate3d(0%, 0%, 0) rotate(0deg); }
+    80% { opacity: 1; transform: scale(1.05) translate3d(-0.8%, 1%, 0) rotate(-0.5deg); }
+    100% { opacity: 0; transform: scale(1.06) translate3d(1%, -1%, 0) rotate(0.6deg); }
+  }
+
+  @keyframes prismSheenSweep {
+    0%, 100% { opacity: 0.35; transform: translate3d(-5%, 2%, 0); }
+    50% { opacity: 0.78; transform: translate3d(5%, -2%, 0); }
+  }
+
+  .coin-layer-a,
+  .prism-layer-a {
+    animation: prismDriftA 11s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .coin-layer-b,
+  .prism-layer-b {
+    animation: prismDriftB 11s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .amber-sheen-sweep,
+  .prism-sheen-sweep {
+    animation: prismSheenSweep 7.5s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+}
+
+.prism-tile-frame {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(11, 16, 26, 0.96) 100%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Clean resume print styles for PDF export */
+@media print {
+  body * { visibility: hidden; }
+  #resume-print-surface,
+  #resume-print-surface * { visibility: visible; }
+  #resume-print-surface {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+}

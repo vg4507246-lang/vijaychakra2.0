@@ -1,0 +1,6 @@
+{
+  "name": "VijayChakra Universal Tools",
+  "description": "One Platform. Every Tool. Modular digital workspace with native browser utilities, AI workflows, user dashboard, saved projects, and Stripe billing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

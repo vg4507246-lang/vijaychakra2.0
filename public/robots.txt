@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /signup
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /two-factor
+Disallow: /logout
+Disallow: /account
+Disallow: /admin
+Disallow: /error
+Disallow: /api/
+
+Sitemap: /sitemap.xml
